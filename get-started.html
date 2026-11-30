@@ -423,7 +423,7 @@ run.GetB(25.0).plot(qty="z", plot_patches=True, filename="bz.png")</pre>
     <tbody>
       <tr><td><b>Dimensions</b></td>
         <td><span class="status yes">available</span></td>
-        <td>1D, 2D and 3D. 3D hybrid runs were added in April 2026; there is no 3D functional test in the test suite yet.</td></tr>
+        <td>1D, 2D and 3D. 3D hybrid runs were added in April 2026.</td></tr>
       <tr><td><b>Particle shape</b></td>
         <td><span class="status yes">available</span></td>
         <td>Interpolation orders 1, 2 and 3.</td></tr>
@@ -435,16 +435,16 @@ run.GetB(25.0).plot(qty="z", plot_patches=True, filename="bz.png")</pre>
         <td>Massless fluid with an isothermal closure (uniform Te). Ohm&#39;s law includes resistivity and hyper-resistivity, the latter on by default (1e-4, constant or spatially varying).</td></tr>
       <tr><td><b>Mesh refinement</b></td>
         <td><span class="status yes">available</span></td>
-        <td>Refinement ratio 2. Levels defined by fixed boxes, or by automatic tagging on magnetic field variations. Each finer level takes four sub-steps per parent step.</td></tr>
+        <td>Refinement ratio 2. Levels defined by fixed boxes, or by automatic tagging: the default criterion on the magnetic field, or Löhner&#39;s or a gradient-scale criterion on chosen quantities (B or its components; also density, momentum and total energy in MHD). With a constant time step, each finer level takes four sub-steps per parent step; with adaptive time stepping (MHD only), each level advances at its own stable time step.</td></tr>
       <tr><td><b><a href="https://github.com/PHAREHUB/PHARE/pull/1278">Coarse-fine interpolation</a></b></td>
         <td><span class="status yes">available</span></td>
         <td>Second order in space and time. Fields are prolonged with linear stencils; the magnetic field then gets a divergence-preserving correction (Balsara et al. 2023). Ghost values at level boundaries are interpolated linearly in time.</td></tr>
       <tr><td><b><a href="https://github.com/PHAREHUB/PHARE/pull/1318">Boundary conditions</a></b></td>
         <td><span class="status partial">limited</span></td>
         <td>Periodic by default. Open, reflective and super-magnetofast inflow boundaries are available for MHD runs only; hybrid runs are periodic.</td></tr>
-      <tr><td><b><a href="https://github.com/PHAREHUB/PHARE/pull/1309">MHD</a></b></td>
+      <tr><td><b>MHD</b></td>
         <td><span class="status partial">limited</span></td>
-        <td>A standalone finite-volume MHD solver (ideal or Hall) with constrained transport and adaptive time stepping. The default build mostly uses the Rusanov flux; other Riemann solvers need a custom build. MHD and hybrid levels in one run: in development. <span class="validate-badge">to validate</span></td></tr>
+        <td>A standalone finite-volume MHD solver (ideal or Hall) with constrained transport and adaptive time stepping. The default build mostly uses the Rusanov flux; other Riemann solvers need a custom build. <span class="validate-badge">to validate</span></td></tr>
       <tr><td><b><a href="https://github.com/PHAREHUB/PHARE/pull/1324">Parallelism</a></b></td>
         <td><span class="status yes">available</span></td>
         <td>MPI. Optional dynamic load balancing by particle count or by cell count. Multithreading is in development.</td></tr>
