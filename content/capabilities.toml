@@ -1,11 +1,11 @@
 # What PHARE can and cannot do today. status: "yes" | "partial" | "no".
-# Each row cites its source in the PHARE repo (upstream/master, 2026-10-27).
+# Each row cites its source in the PHARE repo (upstream/master, 2026-11-30).
 
 [[rows]]
 feature = "Dimensions"
 status = "yes"
-detail = "1D, 2D and 3D. 3D hybrid runs were added in April 2026; there is no 3D functional test in the test suite yet."
-source = "possibleSimulators(); PR #1158; tests/functional/harris/CMakeLists.txt registers harris_2d only"
+detail = "1D, 2D and 3D. 3D hybrid runs were added in April 2026."
+source = "possibleSimulators(); PR #1158; tests/functional/harris/CMakeLists.txt:15 (harris_3d); tests/functional/mhd_harris_3d, mhd_orszagtang_3d"
 
 [[rows]]
 feature = "Particle shape"
@@ -28,8 +28,8 @@ source = "pyphare/pharein/electron_model.py; simulation.py check_hyper_resistivi
 [[rows]]
 feature = "Mesh refinement"
 status = "yes"
-detail = "Refinement ratio 2. Levels defined by fixed boxes, or by automatic tagging on magnetic field variations. Each finer level takes four sub-steps per parent step."
-source = "hierarchy.hpp:380; default_tagger_strategy.hpp; multiphysics_integrator.hpp getMaxFinerLevelDt"
+detail = "Refinement ratio 2. Levels defined by fixed boxes, or by automatic tagging: the default criterion on the magnetic field, or Löhner's or a gradient-scale criterion on chosen quantities (B or its components; also density, momentum and total energy in MHD). With a constant time step, each finer level takes four sub-steps per parent step; with adaptive time stepping (MHD only), each level advances at its own stable time step."
+source = "src/amr/wrappers/hierarchy.hpp:343; pyphare/pharein/tagging.py:95-100; src/amr/tagging/tagging_quantities.hpp:138-156; multiphysics_integrator.hpp:500-507 getMaxFinerLevelDt, :563-568; PR #1469, #1570"
 
 [[rows]]
 feature = "Coarse-fine interpolation"
@@ -48,9 +48,8 @@ link = "https://github.com/PHAREHUB/PHARE/pull/1318"
 [[rows]]
 feature = "MHD"
 status = "partial"
-detail = "A standalone finite-volume MHD solver (ideal or Hall) with constrained transport and adaptive time stepping. The default build mostly uses the Rusanov flux; other Riemann solvers need a custom build. MHD and hybrid levels in one run: in development."
-source = "src/amr/solvers/solver_mhd.hpp; res/sim/all.txt; simulation.py 'hall'; PR #1309"
-link = "https://github.com/PHAREHUB/PHARE/pull/1309"
+detail = "A standalone finite-volume MHD solver (ideal or Hall) with constrained transport and adaptive time stepping. The default build mostly uses the Rusanov flux; other Riemann solvers need a custom build."
+source = "src/amr/solvers/solver_mhd.hpp; res/sim/all.txt; simulation.py 'hall'"
 validate = true
 
 [[rows]]

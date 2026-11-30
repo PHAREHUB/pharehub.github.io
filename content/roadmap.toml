@@ -1,4 +1,4 @@
-# Work in progress, from open pull requests (state on 2026-10-27).
+# Work in progress, from open pull requests (state on 2026-11-30).
 # title = short label; it links to the PR.
 # validate: the team decides what belongs here and in which words.
 validate = true
@@ -14,19 +14,19 @@ state = "in review"
 pr = 1444
 
 [[items]]
-title = "Choice of refinement criterion, including Löhner's"
-state = "in review"
-pr = 1469
-
-[[items]]
 title = "Installation with pip"
-state = "in review"
+state = "draft"
 pr = 1432
 
 [[items]]
-title = "MHD and hybrid levels in one run"
+title = "Hall term as a run-time option"
+state = "in review"
+pr = 1621
+
+[[items]]
+title = "Polytropic electron closure"
 state = "draft"
-pr = 1309
+pr = 1552
 
 [[items]]
 title = "Multithreading"

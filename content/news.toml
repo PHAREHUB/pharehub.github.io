@@ -1,4 +1,19 @@
-# Newest first. text = short label, no sentence, no PR number (the label links to the PR or url). Feature milestones: date = merge into master (GitHub mergedAt, UTC), checked 2026-10-27.
+# Newest first. text = short label, no sentence, no PR number (the label links to the PR or url). Feature milestones: date = merge into master (GitHub mergedAt, UTC), checked 2026-11-30.
+
+[[items]]
+date = "2026-11-25"
+text = "Choice of tagged quantities and refinement criterion, including Löhner's"
+pr = 1469
+
+[[items]]
+date = "2026-11-23"
+text = "MHD adaptive time stepping on each refinement level"
+pr = 1570
+
+[[items]]
+date = "2026-11-16"
+text = "Isothermal electron pressure term without spurious magnetic field"
+pr = 1528
 
 [[items]]
 date = "2026-10-22"
