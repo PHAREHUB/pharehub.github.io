@@ -12,7 +12,7 @@ pr = 1570
 
 [[items]]
 date = "2026-11-16"
-text = "Isothermal electron pressure term without spurious B; hybrid results change"
+text = "Isothermal electron pressure term without spurious magnetic field"
 pr = 1528
 
 [[items]]
