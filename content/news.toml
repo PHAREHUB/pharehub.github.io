@@ -11,11 +11,6 @@ text = "MHD adaptive time stepping on each refinement level"
 pr = 1570
 
 [[items]]
-date = "2026-11-18"
-text = "Hybrid results independent of the patch layout"
-pr = 1583
-
-[[items]]
 date = "2026-11-16"
 text = "Isothermal electron pressure term without spurious B; hybrid results change"
 pr = 1528
