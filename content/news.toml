@@ -1,4 +1,9 @@
-# Newest first. text = short label, no sentence, no PR number (the label links to the PR or url). Feature milestones: date = merge into master (GitHub mergedAt, UTC), checked 2026-11-30.
+# Newest first. text = short label, no sentence, no PR number (the label links to the PR or url). Feature milestones: date = merge into master (GitHub mergedAt, UTC), checked 2026-12-06.
+
+[[items]]
+date = "2026-12-04"
+text = "Energy-neutral MHD Hall term, smaller stable time step"
+pr = 1618
 
 [[items]]
 date = "2026-11-25"

@@ -1,17 +1,17 @@
-# Work in progress, from open pull requests (state on 2026-11-30).
+# Work in progress, from open pull requests (state on 2026-12-06).
 # title = short label; it links to the PR.
 # validate: the team decides what belongs here and in which words.
 validate = true
 
 [[items]]
-title = "External magnetic field"
-state = "in review"
-pr = 1327
+title = "External magnetic field in MHD"
+state = "draft"
+pr = 1464
 
 [[items]]
 title = "Ion-ion collisions"
 state = "in review"
-pr = 1444
+pr = 1630
 
 [[items]]
 title = "Installation with pip"
@@ -22,6 +22,11 @@ pr = 1432
 title = "Hall term as a run-time option"
 state = "in review"
 pr = 1621
+
+[[items]]
+title = "Slope-limited field refinement for MHD shocks"
+state = "in review"
+pr = 1638
 
 [[items]]
 title = "Polytropic electron closure"
