@@ -1,4 +1,4 @@
-# Work in progress, from open pull requests (state on 2026-12-06).
+# Work in progress, from open pull requests (state on 2026-12-13).
 # title = short label; it links to the PR.
 # validate: the team decides what belongs here and in which words.
 validate = true
@@ -17,11 +17,6 @@ pr = 1630
 title = "Installation with pip"
 state = "draft"
 pr = 1432
-
-[[items]]
-title = "Hall term as a run-time option"
-state = "in review"
-pr = 1621
 
 [[items]]
 title = "Slope-limited field refinement for MHD shocks"
