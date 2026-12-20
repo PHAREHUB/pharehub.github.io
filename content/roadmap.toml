@@ -1,11 +1,11 @@
-# Work in progress, from open pull requests (state on 2026-12-13).
+# Work in progress, from open pull requests (state on 2026-12-20).
 # title = short label; it links to the PR.
 # validate: the team decides what belongs here and in which words.
 validate = true
 
 [[items]]
 title = "External magnetic field in MHD"
-state = "draft"
+state = "in review"
 pr = 1464
 
 [[items]]
@@ -32,3 +32,13 @@ pr = 1552
 title = "Multithreading"
 state = "draft"
 pr = 1324
+
+[[items]]
+title = "Fourth-order MHD with mesh refinement"
+state = "draft"
+pr = 1650
+
+[[items]]
+title = "MHD on coarse levels, hybrid PIC on fine levels"
+state = "draft"
+pr = 1651
