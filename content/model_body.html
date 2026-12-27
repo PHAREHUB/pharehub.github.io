@@ -410,11 +410,12 @@ From which we can again take the time centered average : <br/>
 
 <h3 id="patches">Patches, levels and time steps</h3>
 <!-- sources: src/amr/wrappers/hierarchy.hpp:343 (ratio 2);
-     src/amr/multiphysics_integrator.hpp getMaxFinerLevelDt (dt / ratio^2, whistler constraint) -->
+     src/amr/multiphysics_integrator.hpp:529-535 getMaxFinerLevelDt (dt / ratio^2, whistler constraint; dt / ratio between MHD levels without Hall, upstream/master 2026-12-27) -->
 <p>The mesh is a hierarchy of levels, each a union of rectangular patches managed by
 <a href="https://github.com/llnl/samrai">SAMRAI</a>. The refinement ratio between two levels is 2 in every direction.
 Because the whistler dispersion relation requires \(\Delta t \propto \Delta x^2\), a level advances with one quarter
-of its parent's time step: it takes four sub-steps per parent step and is then synchronised with its parent.</p>
+of its parent's time step: it takes four sub-steps per parent step and is then synchronised with its parent.
+Between two MHD levels without the Hall term, \(\Delta t \propto \Delta x\) is enough and a level takes two sub-steps.</p>
 
 <h3 id="field-refinement">Field refinement</h3>
 <!-- sources (upstream/master, 2026-10-27): src/amr/data/field/refine/composite_field_refiner.hpp (linear stencils);
