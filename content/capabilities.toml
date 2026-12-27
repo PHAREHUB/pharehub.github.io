@@ -1,5 +1,5 @@
 # What PHARE can and cannot do today. status: "yes" | "partial" | "no".
-# Each row cites its source in the PHARE repo (upstream/master, 2026-11-30).
+# Each row cites its source in the PHARE repo (upstream/master, 2026-12-27).
 
 [[rows]]
 feature = "Dimensions"
@@ -28,8 +28,8 @@ source = "pyphare/pharein/electron_model.py; simulation.py check_hyper_resistivi
 [[rows]]
 feature = "Mesh refinement"
 status = "yes"
-detail = "Refinement ratio 2. Levels defined by fixed boxes, or by automatic tagging: the default criterion on the magnetic field, or Löhner's or a gradient-scale criterion on chosen quantities (B or its components; also density, momentum and total energy in MHD). With a constant time step, each finer level takes four sub-steps per parent step; with adaptive time stepping (MHD only), each level advances at its own stable time step."
-source = "src/amr/wrappers/hierarchy.hpp:343; pyphare/pharein/tagging.py:95-100; src/amr/tagging/tagging_quantities.hpp:138-156; multiphysics_integrator.hpp:500-507 getMaxFinerLevelDt, :563-568; PR #1469, #1570"
+detail = "Refinement ratio 2. Levels defined by fixed boxes, or by automatic tagging: the default criterion on the magnetic field, or Löhner's or a gradient-scale criterion on chosen quantities (B or its components; also density, momentum and total energy in MHD). With a constant time step, each finer level takes four sub-steps per parent step (two between MHD levels without Hall); with adaptive time stepping (MHD only), each level advances at its own stable time step. With tagging, the hierarchy is rebuilt only when the tags require it (or at every opportunity, as an option), and isolated tags are discarded on hybrid levels by default."
+source = "src/amr/wrappers/hierarchy.hpp:343; pyphare/pharein/tagging.py:95-100; src/amr/tagging/tagging_quantities.hpp:138-156; multiphysics_integrator.hpp:529-535 getMaxFinerLevelDt; src/amr/wrappers/integrator.hpp:236-240, regrid_cadence.hpp; pyphare/pharein/simulation.py:604-609 (regrid), tagging.py:58-69 (denoise); PR #1469, #1570, #1626, #1658"
 
 [[rows]]
 feature = "Coarse-fine interpolation"
